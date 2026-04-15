@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: management-app
+  namespace: spike
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: management-app
+  template:
+    metadata:
+      labels:
+        app: management-app
+    spec:
+      serviceAccountName: spike-sa
+      containers:
+        - name: management-app
+          image: management-app:latest
+          imagePullPolicy: Never
+          env:
+            - name: K8S_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: processor-app
+  namespace: spike
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: data-migration-processor
+  template:
+    metadata:
+      labels:
+        app: data-migration-processor
+    spec:
+      containers:
+        - name: processor-app
+          image: processor-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
